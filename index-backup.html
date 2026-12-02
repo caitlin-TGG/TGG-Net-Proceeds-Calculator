@@ -6,8 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TGG Estimated Net Proceeds</title>
 
-
-
 <style>
 * {
     box-sizing: border-box;
@@ -124,20 +122,6 @@ h1 {
 
 .selling-row input {
     font-size: 16px;
-    font-weight: bold;
-}
-
-.county-row {
-    display: grid;
-    grid-template-columns: 1fr minmax(130px, 180px);
-    align-items: center;
-    gap: 12px;
-    padding: 7px 10px;
-    border-bottom: 1px solid #aaa;
-}
-
-.county-row label {
-    font-size: 12px;
     font-weight: bold;
 }
 
@@ -261,6 +245,27 @@ input[readonly] {
     min-height: 34px;
 }
 
+.tax-checkbox {
+    min-height: 25px;
+    display: flex;
+    align-items: center;
+    padding-left: 2px;
+}
+
+.tax-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.tax-checkbox input {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+}
+
 .net-panel {
     flex: 1;
     min-height: 170px;
@@ -343,18 +348,18 @@ button:hover {
     }
 
     .header-top {
-    grid-template-columns: 100px 1fr;
-    gap: 12px;
-}
+        grid-template-columns: 100px 1fr;
+        gap: 12px;
+    }
 
     .logo-placeholder {
-    height: 60px;
-}
+        height: 60px;
+    }
 
     .property-info {
-    grid-template-columns: 1fr;
-    gap: 10px;
-}
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
 
     .calculator {
         padding: 12px;
@@ -430,10 +435,7 @@ button:hover {
     }
 }
 </style>
-
-
 </head>
-
 
 <body>
 
@@ -447,17 +449,17 @@ button:hover {
         </div>
     </div>
 
-<div class="property-info">
-    <div>
-        <label for="sellerName">Seller Name</label>
-        <input type="text" id="sellerName" placeholder="Enter seller name">
-    </div>
+    <div class="property-info">
+        <div>
+            <label for="sellerName">Seller Name</label>
+            <input type="text" id="sellerName" placeholder="Enter seller name">
+        </div>
 
-    <div>
-        <label for="propertyAddress">Property Address</label>
-        <input type="text" id="propertyAddress" placeholder="Enter property address">
+        <div>
+            <label for="propertyAddress">Property Address</label>
+            <input type="text" id="propertyAddress" placeholder="Enter property address">
+        </div>
     </div>
-</div>
 
     <div class="main-layout">
 
@@ -468,20 +470,6 @@ button:hover {
                 <label for="sellingPrice">SELLING PRICE</label>
                 <input type="number" id="sellingPrice"
                        placeholder="$0.00" oninput="calculate()">
-            </div>
-
-            <div class="county-row">
-                <label for="county">COUNTY</label>
-                <select id="county">
-                    <option value="">Select County</option>
-                    <option>Lake</option>
-                    <option>Lincoln</option>
-                    <option>McCook</option>
-                    <option>Minnehaha</option>
-                    <option>Other</option>
-                    <option>Turner</option>
-                    <option>Union</option>
-                </select>
             </div>
 
             <h2 class="section-heading">STATEMENT CHARGES</h2>
@@ -636,11 +624,26 @@ button:hover {
                            placeholder="Annual amount" oninput="calculate()">
                 </div>
 
+                <div class="tax-checkbox">
+                    <label>
+                        <input type="checkbox" id="aprilPaid">
+                        April installment already paid
+                    </label>
+                </div>
+
+                <div class="tax-checkbox">
+                    <label>
+                        <input type="checkbox" id="octoberPaid">
+                        October installment already paid
+                    </label>
+                </div>
+
                 <div class="field">
                     <label>REAL ESTATE (PRORATED)</label>
                     <input id="taxProration" readonly
-                           placeholder="Pending rules">
+                           placeholder="Enter date and annual taxes">
                 </div>
+
             </section>
 
             <!-- ESTIMATED NET TO SELLER -->
@@ -673,7 +676,7 @@ button:hover {
     <div id="adminPanel" style="display:none;">
 
         <h2>ADMINISTRATIVE SETTINGS</h2>
-        <p>Update the calculator's fees and county sales tax rates.</p>
+        <p>Update the calculator's fees. Sales tax is fixed at 6.2%.</p>
 
         <h3>Percentage-Based Fees</h3>
 
@@ -706,29 +709,6 @@ button:hover {
         <label>Transaction Fee</label>
         <input type="number" id="adminTransaction" value="595">
 
-        <h3>County Sales Tax Rates (%)</h3>
-
-        <label>Lake County</label>
-        <input type="number" id="rateLake" step="0.01" value="5.92">
-
-        <label>Lincoln County</label>
-        <input type="number" id="rateLincoln" step="0.01" value="5.92">
-
-        <label>McCook County</label>
-        <input type="number" id="rateMcCook" step="0.01" value="5.92">
-
-        <label>Minnehaha County</label>
-        <input type="number" id="rateMinnehaha" step="0.01" value="5.92">
-
-        <label>Other</label>
-        <input type="number" id="rateOther" step="0.01" value="5.92">
-
-        <label>Turner County</label>
-        <input type="number" id="rateTurner" step="0.01" value="5.92">
-
-        <label>Union County</label>
-        <input type="number" id="rateUnion" step="0.01" value="5.92">
-
         <button onclick="saveSettings()">Save Settings</button>
         <button onclick="resetSettings()">Restore Defaults</button>
 
@@ -747,21 +727,17 @@ const defaultSettings = {
     closing: 225,
     overnight: 50,
     title: 500,
-    transaction: 595,
-    counties: {
-        Lake: 5.92,
-        Lincoln: 5.92,
-        McCook: 5.92,
-        Minnehaha: 5.92,
-        Other: 5.92,
-        Turner: 5.92,
-        Union: 5.92
-    }
+    transaction: 595
 };
 
-let settings = JSON.parse(
+let savedSettings = JSON.parse(
     localStorage.getItem("tggCalculatorSettings")
-) || JSON.parse(JSON.stringify(defaultSettings));
+) || {};
+
+let settings = {
+    ...defaultSettings,
+    ...savedSettings
+};
 
 function money(value) {
     return Number(value || 0).toLocaleString("en-US", {
@@ -792,11 +768,6 @@ function loadSettings() {
     document.getElementById("adminTitle").value = settings.title;
     document.getElementById("adminTransaction").value = settings.transaction;
 
-    Object.keys(settings.counties).forEach(county => {
-        const id = "rate" + county;
-        document.getElementById(id).value = settings.counties[county];
-    });
-
     // Apply fixed fees to the calculator
     document.getElementById("deed").value = settings.deed;
     document.getElementById("filing").value = settings.filing;
@@ -820,11 +791,6 @@ function saveSettings() {
     settings.title = Number(document.getElementById("adminTitle").value);
     settings.transaction = Number(document.getElementById("adminTransaction").value);
 
-    Object.keys(settings.counties).forEach(county => {
-        settings.counties[county] =
-            Number(document.getElementById("rate" + county).value);
-    });
-
     localStorage.setItem(
         "tggCalculatorSettings",
         JSON.stringify(settings)
@@ -845,6 +811,55 @@ function resetSettings() {
     alert("Default settings restored.");
 }
 
+/*
+ * Tax proration based on the supplied spreadsheet formulas.
+ *
+ * Assumptions:
+ * - AnnualTaxes is the annual amount from the most recent tax bill.
+ * - Each installment is half of annual taxes.
+ * - Unpaid April installment is included only when closing is before April 30.
+ * - Unpaid October installment is included only when closing is before October 31.
+ * - Current-year accrual runs from January 1 through closing date, inclusive.
+ */
+function calculateTaxProration(annualTaxes, closingDate, aprilPaid, octoberPaid) {
+
+    if (!annualTaxes || !closingDate || isNaN(closingDate.getTime())) {
+        return 0;
+    }
+
+    const year = closingDate.getFullYear();
+
+    // April 30 installment
+    const april30 = new Date(year, 3, 30);
+
+    // October 31 installment
+    const october31 = new Date(year, 9, 31);
+
+    // Prior-year first installment
+    const firstHalf =
+        (!aprilPaid && closingDate < april30)
+        ? annualTaxes / 2
+        : 0;
+
+    // Prior-year second installment
+    const secondHalf =
+        (!octoberPaid && closingDate < october31)
+        ? annualTaxes / 2
+        : 0;
+
+    // Current-year taxes from January 1 through closing date
+    const daysOwned = Math.floor(
+        (Date.UTC(year, closingDate.getMonth(), closingDate.getDate()) -
+         Date.UTC(year, 0, 1)) / 86400000
+    ) + 1;
+
+    const currentYear = Math.round(
+        (annualTaxes / 365) * daysOwned * 100
+    ) / 100;
+
+    return Math.round((firstHalf + secondHalf + currentYear) * 100) / 100;
+}
+
 function calculate() {
     const price = number("sellingPrice");
 
@@ -852,9 +867,8 @@ function calculate() {
     const buyerFee = price * (settings.buyer / 100);
     const transferFee = price * (settings.transfer / 100);
 
-    const county = document.getElementById("county").value;
-    const taxRate = settings.counties[county] || 0;
-    const salesTax = (tggFee + buyerFee) * (taxRate / 100);
+    // Fixed sales tax of 6.2% on the combined TGG and buyer's agent fees
+    const salesTax = (tggFee + buyerFee) * 0.062;
 
     document.getElementById("tggFee").value = money(tggFee);
     document.getElementById("buyerFee").value = money(buyerFee);
@@ -876,19 +890,38 @@ function calculate() {
     document.getElementById("totalExpenses").textContent = money(expenses);
     document.getElementById("totalPayoff").textContent = money(payoff);
 
-    document.getElementById("taxProration").value =
-        number("annualTaxes") > 0 ? "Proration rules not configured" : "";
+    const annualTaxes = number("annualTaxes");
+    const closingDateValue = document.getElementById("closingDate").value;
 
-    const taxProration = 0;
+    const closingDate = closingDateValue
+        ? new Date(closingDateValue + "T00:00:00")
+        : null;
+
+    const aprilPaid = document.getElementById("aprilPaid").checked;
+    const octoberPaid = document.getElementById("octoberPaid").checked;
+
+    const taxProration = calculateTaxProration(
+        annualTaxes,
+        closingDate,
+        aprilPaid,
+        octoberPaid
+    );
+
+    document.getElementById("taxProration").value =
+        annualTaxes > 0 && closingDate
+            ? money(taxProration)
+            : "";
+
     const net = price - expenses - payoff - taxProration;
 
     document.getElementById("netProceeds").textContent = money(net);
 }
 
-document.getElementById("county").addEventListener("change", calculate);
+document.getElementById("closingDate").addEventListener("change", calculate);
+document.getElementById("aprilPaid").addEventListener("change", calculate);
+document.getElementById("octoberPaid").addEventListener("change", calculate);
 
 loadSettings();
-
 
 </script>
 
