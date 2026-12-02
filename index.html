@@ -434,6 +434,25 @@ button:hover {
         -webkit-print-color-adjust: exact;
     }
 }
+
+@media screen and (max-width: 600px) {
+    .header-top {
+        grid-template-columns: 1fr 110px;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+        letter-spacing: -0.5px;
+    }
+
+    .header-top img {
+        max-width: 110px;
+        height: auto;
+    }
+}
+
 </style>
 </head>
 
@@ -922,7 +941,7 @@ document.getElementById("aprilPaid").addEventListener("change", calculate);
 document.getElementById("octoberPaid").addEventListener("change", calculate);
 
 loadSettings();
-
+ 
 </script>
 
 </body>
